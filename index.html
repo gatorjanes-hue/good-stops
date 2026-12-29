@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good stops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <section class="panel" aria-label="Trip and results">
+    <header class="brand">
+      <h1>Good stops</h1>
+      <p>Fast chargers on your route, ranked by what you can walk to while the car charges.</p>
+    </header>
+
+    <form id="trip" autocomplete="off">
+      <div class="field place">
+        <label for="from">From</label>
+        <input id="from" type="text" placeholder="City or address" value="Jacksonville, FL" required>
+        <ul class="suggest" id="from-suggest" hidden></ul>
+      </div>
+      <div class="field place">
+        <label for="to">To</label>
+        <input id="to" type="text" placeholder="City or address" value="Charlotte, NC" required>
+        <ul class="suggest" id="to-suggest" hidden></ul>
+      </div>
+      <div class="field">
+        <label for="depart">Leaving</label>
+        <input id="depart" type="datetime-local">
+      </div>
+
+      <fieldset class="needs">
+        <legend>At this stop I need</legend>
+        <div class="chips" id="needs"></div>
+        <div class="field">
+          <label for="custom">A specific place <span class="opt">optional</span></label>
+          <input id="custom" type="text" placeholder="Walmart, Starbucks, Cracker Barrel">
+        </div>
+      </fieldset>
+
+      <details class="more">
+        <summary>Charger and distance settings</summary>
+        <div class="grid2">
+          <div class="field">
+            <label for="walk">Walk from charger</label>
+            <select id="walk">
+              <option value="125">About 2 minutes</option>
+              <option value="300" selected>About 5 minutes</option>
+              <option value="500">About 8 minutes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detour">Off the route</label>
+            <select id="detour">
+              <option value="1">Within 1 mile</option>
+              <option value="2" selected>Within 2 miles</option>
+              <option value="5">Within 5 miles</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="plug">Plug</label>
+            <select id="plug">
+              <option value="nacs" selected>Tesla plug (NACS)</option>
+              <option value="tesla">Tesla Superchargers only</option>
+              <option value="ccs">CCS</option>
+              <option value="any">Any fast charger</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="power">Speed</label>
+            <select id="power">
+              <option value="0">Any speed</option>
+              <option value="100">100 kW or faster</option>
+              <option value="150" selected>150 kW or faster</option>
+              <option value="250">250 kW or faster</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <button type="submit" id="go">Find stops</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div id="results-head" class="results-head" hidden>
+      <h2 id="summary"></h2>
+      <div class="field inline">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="best">Best match</option>
+          <option value="route">Route order</option>
+        </select>
+      </div>
+    </div>
+    <ol id="results" class="results"></ol>
+
+    <footer class="foot">
+      <p>Chargers: U.S. Department of Energy, Alternative Fuels Data Center. Places and map: © OpenStreetMap contributors. Routing: OSRM. Search: Photon.</p>
+      <p>Walking distances are straight lines, so the real walk can be longer. Opening hours come from volunteers and can be missing or out of date. Arrival times assume no stops and use your device's time zone.</p>
+    </footer>
+  </section>
+
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot full"></i>Has everything</span>
+      <span><i class="dot part"></i>Has some</span>
+      <span><i class="dot none"></i>Has none</span>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="hours.js"></script>
+<script src="places.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
